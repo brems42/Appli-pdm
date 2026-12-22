@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>window.onerror=function(m,s,l,c){alert("Erreur : "+m+" (ligne "+l+", col "+c+")");};</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -122,30 +121,30 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 <header>
   <div class="top">
     <h1 id="title">💪 Prise de masse</h1>
-    <button class="iconbtn" id="themeBtn" onclick="if (!window.__cfRLUnblockHandlers) return false; toggleTheme()" data-cf-modified-c599537f12df370e4b9758ae-="">🌙</button>
+    <button class="iconbtn" id="themeBtn" onclick="if (!window.__cfRLUnblockHandlers) return false; toggleTheme()" data-cf-modified-5e1f80934655e9417ac9a4d0-="">🌙</button>
   </div>
   <div id="dateBar">
-    <button onclick="if (!window.__cfRLUnblockHandlers) return false; shiftDay(-1)" data-cf-modified-c599537f12df370e4b9758ae-="">‹</button>
+    <button onclick="if (!window.__cfRLUnblockHandlers) return false; shiftDay(-1)" data-cf-modified-5e1f80934655e9417ac9a4d0-="">‹</button>
     <div id="dateLbl"></div>
-    <button onclick="if (!window.__cfRLUnblockHandlers) return false; shiftDay(1)" data-cf-modified-c599537f12df370e4b9758ae-="">›</button>
-    <button id="todayBtn" onclick="if (!window.__cfRLUnblockHandlers) return false; cur=TODAY();render()" data-cf-modified-c599537f12df370e4b9758ae-="">Auj.</button>
+    <button onclick="if (!window.__cfRLUnblockHandlers) return false; shiftDay(1)" data-cf-modified-5e1f80934655e9417ac9a4d0-="">›</button>
+    <button id="todayBtn" onclick="if (!window.__cfRLUnblockHandlers) return false; cur=TODAY();render()" data-cf-modified-5e1f80934655e9417ac9a4d0-="">Auj.</button>
   </div>
 </header>
 <main id="main"></main>
 <nav class="nav">
-  <button data-t="today" onclick="if (!window.__cfRLUnblockHandlers) return false; go('today')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>🏠</span>Aujourd'hui</button>
-  <button data-t="nutri" onclick="if (!window.__cfRLUnblockHandlers) return false; go('nutri')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>🍽️</span>Nutrition</button>
-  <button data-t="muscu" onclick="if (!window.__cfRLUnblockHandlers) return false; go('muscu')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>🏋️</span>Muscu</button>
-  <button data-t="plan" onclick="if (!window.__cfRLUnblockHandlers) return false; go('plan')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>📅</span>Planning</button>
-  <button data-t="suivi" onclick="if (!window.__cfRLUnblockHandlers) return false; go('suivi')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>📈</span>Suivi</button>
-  <button data-t="bilan" onclick="if (!window.__cfRLUnblockHandlers) return false; go('bilan')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>📊</span>Bilan</button>
-  <button data-t="set" onclick="if (!window.__cfRLUnblockHandlers) return false; go('set')" data-cf-modified-c599537f12df370e4b9758ae-=""><span>⚙️</span>Réglages</button>
+  <button data-t="today" onclick="if (!window.__cfRLUnblockHandlers) return false; go('today')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>🏠</span>Aujourd'hui</button>
+  <button data-t="nutri" onclick="if (!window.__cfRLUnblockHandlers) return false; go('nutri')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>🍽️</span>Nutrition</button>
+  <button data-t="muscu" onclick="if (!window.__cfRLUnblockHandlers) return false; go('muscu')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>🏋️</span>Muscu</button>
+  <button data-t="plan" onclick="if (!window.__cfRLUnblockHandlers) return false; go('plan')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>📅</span>Planning</button>
+  <button data-t="suivi" onclick="if (!window.__cfRLUnblockHandlers) return false; go('suivi')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>📈</span>Suivi</button>
+  <button data-t="bilan" onclick="if (!window.__cfRLUnblockHandlers) return false; go('bilan')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>📊</span>Bilan</button>
+  <button data-t="set" onclick="if (!window.__cfRLUnblockHandlers) return false; go('set')" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><span>⚙️</span>Réglages</button>
 </nav>
-<div id="modalBg" onclick="if (!window.__cfRLUnblockHandlers) return false; if(event.target===this)closeModal()" data-cf-modified-c599537f12df370e4b9758ae-=""><div id="modal"></div></div>
+<div id="modalBg" onclick="if (!window.__cfRLUnblockHandlers) return false; if(event.target===this)closeModal()" data-cf-modified-5e1f80934655e9417ac9a4d0-=""><div id="modal"></div></div>
 <div id="toast"></div>
-<div id="timerPill" onclick="if (!window.__cfRLUnblockHandlers) return false; stopTimer()" data-cf-modified-c599537f12df370e4b9758ae-=""></div>
+<div id="timerPill" onclick="if (!window.__cfRLUnblockHandlers) return false; stopTimer()" data-cf-modified-5e1f80934655e9417ac9a4d0-=""></div>
 
-<script type="c599537f12df370e4b9758ae-text/javascript">
+<script type="5e1f80934655e9417ac9a4d0-text/javascript">
 /* =========================================================
    OUTILS
    ========================================================= */
@@ -603,4 +602,5 @@ function resetAll(){if(!confirm('Effacer TOUTES tes données ? Cette action est 
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur!==TODAY()&&tab==='today'){cur=TODAY();render()}});
  render()})();
 </script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="5e1f80934655e9417ac9a4d0-|49" defer></script></body>
 </html>
