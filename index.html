@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Prise de masse">
 <meta name="format-detection" content="telephone=no">
 <title>Prise de masse</title>
-<script
+<script>
 function showErr(m){
   var b=document.getElementById('err');
   if(!b){b=document.createElement('div');b.id='err';
@@ -89,7 +89,7 @@ img.ph{width:100%;border-radius:12px;display:block}
 <div id="modal"><div id="sheet"></div></div>
 <div id="toast"></div>
 
-<script
+<script>
 /* ===== 1. DONNEES DE DEPART ===== */
 // nom, kcal, proteines, glucides, lipides, prix au kg, categorie
 var FOODS={
@@ -368,7 +368,7 @@ function render(){
 function done(t){save();render();if(t)toast(t);}
 </script>
 
-<script
+<script>
 /* ===== 5. ACTIONS ===== */
 var A={},C={},slot=0,found=[];
 function close(){$("modal").className="";$("sheet").innerHTML="";}
