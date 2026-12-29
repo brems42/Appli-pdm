@@ -582,7 +582,128 @@ function start(){
   }catch(e){showErr(e.message||String(e));}
 }
 </script>
-<script>start();</script>
+<script>/* ===== V8 ===== */
+document.querySelector("header small").textContent="v8";
+RECIPES[1].i=[["avoine",80],["lait",300],["miel",15],["banane",100]];
+var load7=load;
+load=function(){load7();if(!S.v8){delete S.foods.yaourt;S.v8=1;save();}};
+
+/* Surplus fige pour les jours passes */
+var target7=target,adjust7=A.adjust,prof7=C.prof;
+target=function(k){
+  var d=peek(k),s=S.p.surplus,t;
+  if(k<now()&&d.sur!=null)S.p.surplus=d.sur;
+  t=target7(k);S.p.surplus=s;return t;
+};
+function freeze(){Object.keys(S.days).forEach(function(k){if(k<now()&&S.days[k].sur==null)S.days[k].sur=S.p.surplus;});}
+A.adjust=function(v){freeze();adjust7(v);};
+C.prof=function(v,x){if(v=="surplus")freeze();prof7(v,x);};
+
+/* Planning : garde les seances faites */
+A.plan=function(k){
+  var ks=week(k),on,list;
+  function fait(x){var d=peek(x),s=d.sets||{};return d.min>0||Object.keys(s).some(function(i){return best(s[i])>0;});}
+  function fixe(x){return fait(x)&&S.plan[x]!="x";}
+  if(S.plan[k]){
+    if(fait(k)){toast("Cette séance est déjà faite");return;}
+    delete S.plan[k];
+  }else{
+    if(ks.filter(function(x){return S.plan[x];}).length>=5){toast("5 séances au maximum");return;}
+    S.plan[k]="x";
+  }
+  on=ks.filter(function(x){return S.plan[x];});
+  list=(SPLIT[on.length]||[]).slice();
+  on.filter(fixe).forEach(function(x){var i=list.indexOf(S.plan[x]);if(i>=0)list.splice(i,1);});
+  on.filter(function(x){return !fixe(x);}).forEach(function(x){S.plan[x]=list.shift();});
+  done();
+};
+
+/* Onglet Jour : acces rapides en haut */
+var home7=V.home;
+V.home=function(){
+  var T='<section class="card">',top=[],rest=[];
+  home7().split(T).slice(1).forEach(function(x){(/^<h2>(Eau|Compl)/.test(x)?top:rest).push(x);});
+  return card("",btn("say","","🎤 Dire ce que j'ai mangé","p big"))+T+top.concat(rest).join(T);
+};
+
+/* Nutrition sans propositions */
+V.food=function(){
+  var d=peek(cur),h='<div class="wrap" style="margin-bottom:14px">'+btn("recipes","","Recettes")+btn("favs","","Favoris")+btn("yesterday","","Copier la veille")+btn("shop","","Courses")+'</div>';
+  SLOTS.forEach(function(n,s){
+    var a=(d.meals||[])[s]||[];
+    h+='<section class="card"><div class="row"><h3>'+n+'</h3><span class="m">'+r0(sum(a).k)+' / '+r0(target(cur).k*SHARE[s])+' kcal</span></div>';
+    h+=a.map(function(x,i){return '<div class="li"><div>'+esc(x.n)+(x.q?" · "+r0(x.q)+" g":"")+'<br><span class="m">'+macro(x)+'</span></div>'+btn("delItem",s+":"+i,"✕","x")+'</div>';}).join("");
+    h+='<div class="wrap" style="margin-top:12px">'+btn("say",s,"🎤 Dire","p")+btn("pick",s,"+ Aliment")+btn("quick",s,"+ Calories")+(a.length?btn("addFav",s,"☆ Favori"):"")+'</div></section>';
+  });
+  return h;
+};
+A.shop=function(){
+  var t={},cost=0,h;
+  for(var i=0;i<7;i++)[].concat.apply([],peek(plus(now(),-i)).meals||[]).forEach(function(x){if(x.id&&S.foods[x.id])t[x.id]=(t[x.id]||0)+x.q;});
+  h=Object.keys(t).map(function(id){
+    var f=S.foods[id],c=t[id]/1000*(f[5]||0);cost+=c;
+    return '<div class="li"><div>'+esc(f[0])+'<br><span class="m">'+r0(t[id])+' g · '+c.toFixed(2).replace(".",",")+' €</span></div>'+btn("shopTick",id,S.shop[id]?"✓":"○",S.shop[id]?"on":"")+'</div>';
+  }).join("");
+  modal('<h2>Courses</h2><p class="m">Selon ce que tu as mangé ces 7 derniers jours.</p>'+(h?'<p>Environ <b>'+r0(cost)+' €</b></p>'+h+btn("shopClear","","Tout décocher","big"):'<p>Note tes repas pour remplir cette liste.</p>'));
+};
+
+/* Analyse d'un repas ecrit ou dicte */
+var said=[];
+var NB={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6};
+var PORT={oeuf:50,banane:120,compote:100,riz:80,pates:100,semoule:80,pain:35,jambon:40,poulet:130,dinde:130,boeuf:125,whey:30,lait:250,jus:250,avoine:60,granola:60,amandes:30,cacahuete:15,huile:10,miel:15,confiture:20,rape:20,chocolat:20,raisins:30};
+var COOK={riz:0.36,pates:0.42,semoule:0.4,poulet:1.35,dinde:1.35,boeuf:1.35};
+var ALIAS={avoine:["avoine"],poulet:["poulet"],dinde:["dinde"],boeuf:["boeuf","steak"],jambon:["jambon"],rape:["rape","gruyere","emmental"],pates:["spaghetti"],pdt:["patate"],huile:["huile"],chocolat:["chocolat"],pain:["baguette","pain"]};
+var VIDE=["de","du","des","la","le","les","au","aux","blanc","entier","complet","noir"];
+function mots(s){return plain(s).split(/[^a-z0-9]+/).filter(Boolean).map(function(w){return w.replace(/[sx]$/,"");});}
+function findFood(txt){
+  var w=mots(txt),win="",top=0;
+  Object.keys(S.foods).forEach(function(id){
+    var n=mots(S.foods[id][0].replace(/$.*?$/g,"")).filter(function(x){return x.length>1&&VIDE.indexOf(x)<0;});
+    var ok=n.filter(function(x){return w.indexOf(x)>=0;}),sc=n.length&&ok.length/n.length>0.6?ok.join("").length:0;
+    (ALIAS[id]||[]).forEach(function(x){if(w.indexOf(x)>=0)sc=Math.max(sc,x.length);});
+    if(sc>top){top=sc;win=id;}
+  });
+  return win;
+}
+function parseMeal(text){
+  var out=[],bad=[];
+  text.split("\n").forEach(function(line){
+    var c=line.split("|");
+    if(c.length>=5){out.push({n:c[0].trim()||"Repas",q:0,k:num(c[1]),p:num(c[2]),g:num(c[3]),l:num(c[4])});return;}
+    plain(line).replace(/(\d),(\d)/g,"$1.$2").split(/[,;+]|\.\s|\bet\b|\bavec\b|\bpuis\b/).forEach(function(part){
+      part=part.trim();if(!part)return;
+      var id=findFood(part),g,m,q=null,est=true,o;
+      if(!id){bad.push(part);return;}
+      m=part.match(/(\d+(?:\.\d+)?)\s*(kg|grammes?|gr|g|ml|cl|litres?|l)\b/);
+      if(m){
+        g=+m[1]*(m[2]=="cl"?10:(m[2]=="kg"||m[2].charAt(0)=="l")?1000:1);est=false;
+      }else{
+        m=part.match(/\d+(?:\.\d+)?/);
+        if(m)q=+m[0];
+        else if(/\b(demie?|moitie)\b/.test(part))q=0.5;
+        else part.split(/[^a-z]+/).forEach(function(x){if(q===null&&NB[x])q=NB[x];});
+        g=(q===null?1:q)*(/soupe/.test(part)?15:/cuillere/.test(part)?5:/verre/.test(part)?200:PORT[id]||100);
+      }
+      if(/\bcuite?s?\b/.test(part)&&COOK[id])g*=COOK[id];
+      o=item(id,Math.max(1,r0(g)));o.est=est;out.push(o);
+    });
+  });
+  return {ok:out,bad:bad};
+}
+A.say=function(s){
+  var h=new Date().getHours();
+  slot=s!==""?+s:h<10?0:h<12?1:h<15?2:h<18?3:4;said=[];
+  modal('<h2>Qu\'as-tu mangé ?</h2>'+slots()+'<textarea id="sayt" rows="4" placeholder="Ex. 120 g de riz cuit, 2 oeufs et une banane"></textarea><p class="m">Précise « cuit » si tu as pesé après cuisson. Tu peux utiliser le micro du clavier.</p>'+btn("sayGo","","Calculer","p big")+'<div id="sayr"></div>');
+};
+A.sayGo=function(){
+  var r=parseMeal($("sayt").value);said=r.ok;
+  $("sayr").innerHTML=said.map(function(x){return '<div class="li"><div>'+esc(x.n)+(x.q?" · "+x.q+" g":"")+(x.est?" (quantité estimée)":"")+'<br><span class="m">'+macro(x)+'</span></div></div>';}).join("")
+    +(r.bad.length?'<div class="note">Non reconnu, donc non compté : '+esc(r.bad.join(", "))+'</div>':'')
+    +(said.length?'<p><b>Total : '+macro(sum(said))+'</b></p>'+btn("sayAdd","","Ajouter au repas","p big"):'<p>Aucun aliment à ajouter.</p>');
+};
+A.sayAdd=function(){if(!said.length)return;addItems(slot,said);said=[];close();done("Repas ajouté");};
+
+start();</script>
 </body>
 </html>
 <!-- FIN DU FICHIER V7 -->
