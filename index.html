@@ -702,6 +702,156 @@ A.sayGo=function(){
     +(said.length?'<p><b>Total : '+macro(sum(said))+'</b></p>'+btn("sayAdd","","Ajouter au repas","p big"):'<p>Aucun aliment à ajouter.</p>');
 };
 A.sayAdd=function(){if(!said.length)return;addItems(slot,said);said=[];close();done("Repas ajouté");};
+/* ===== V9 ===== */
+document.querySelector("header small").textContent="v9";
+// nom, series, reps min, reps max, palier kg, conseil, muscles
+var E9={
+dc:["Développé couché Smith",3,6,10,2.5,"Omoplates serrées, descente contrôlée.","Pectoraux, triceps, avant des épaules"],
+dch:["Développé couché haltères",3,6,10,2,"Descends jusqu'à sentir l'étirement.","Pectoraux, triceps, avant des épaules"],
+is:["Développé incliné Smith",3,6,10,2.5,"Banc à environ 30 degrés.","Haut des pectoraux, avant des épaules, triceps"],
+di:["Développé incliné haltères",3,6,10,2,"Banc à environ 30 degrés.","Haut des pectoraux, avant des épaules, triceps"],
+pd:["Pec deck",2,8,12,2.5,"Coudes légèrement fléchis, retour lent.","Pectoraux seuls"],
+ec:["Écartés à la poulie",2,8,12,2.5,"Garde le même angle de coude.","Pectoraux seuls"],
+ep:["Développé épaules machine",2,6,10,2.5,"Dos plaqué contre le dossier.","Avant et côté des épaules, triceps"],
+eh:["Développé épaules haltères assis",2,6,10,2,"Banc presque droit, ne cambre pas.","Avant et côté des épaules, triceps"],
+la:["Élévations latérales haltères",3,10,15,1,"Monte à hauteur d'épaule, sans élan.","Côté des épaules : donne de la largeur"],
+lp:["Élévations latérales poulie",3,10,15,1,"Un bras à la fois, poulie en bas.","Côté des épaules : donne de la largeur"],
+tr:["Triceps poulie, barre en V",2,8,12,2.5,"Coudes fixes contre le corps.","Triceps"],
+tc:["Triceps poulie, corde",2,8,12,2.5,"Coudes fixes, écarte la corde en bas.","Triceps"],
+to:["Triceps au-dessus de la tête, corde",2,8,12,2.5,"Laisse bien le triceps s'étirer.","Triceps, surtout la longue portion"],
+th:["Triceps au-dessus de la tête, haltère",2,8,12,2,"Coudes vers le haut, descente lente.","Triceps, surtout la longue portion"],
+tv:["Tirage vertical prise large",3,6,10,5,"Tire vers le haut de la poitrine.","Grands dorsaux, milieu du dos, biceps"],
+tp:["Tractions (assistées si besoin)",3,6,10,2.5,"Descends presque bras tendus.","Grands dorsaux, milieu du dos, biceps"],
+ro:["Tirage horizontal, coudes serrés",3,6,10,5,"Amène les coudes vers le bassin.","Grands dorsaux, milieu du dos, biceps"],
+rh:["Rowing haltère à un bras",3,6,10,2,"Tire le coude vers la hanche.","Grands dorsaux, milieu du dos, biceps"],
+ra:["Rowing machine, buste appuyé",3,6,10,5,"Coudes écartés, serre les omoplates.","Milieu des trapèzes, rhomboïdes, arrière des épaules"],
+ri:["Rowing haltères sur banc incliné",3,6,10,2,"Poitrine contre le banc, coudes écartés.","Milieu des trapèzes, rhomboïdes, arrière des épaules"],
+fa:["Pec deck inversé (oiseau)",3,10,15,2.5,"Mouvement lent, épaules basses.","Arrière des épaules"],
+fp:["Arrière d'épaules à la poulie",3,10,15,1,"Ouvre le bras sans tourner le buste.","Arrière des épaules"],
+ez:["Curl barre EZ",3,6,10,2.5,"Coudes immobiles, sans élan.","Biceps"],
+bi:["Curl haltères debout",3,6,10,1,"Coudes immobiles, descente lente.","Biceps"],
+ci:["Curl haltères sur banc incliné",3,8,12,1,"Coudes en arrière du corps.","Biceps en position étirée"],
+mc:["Curl marteau à la corde",2,8,12,2.5,"Paumes face à face.","Biceps, brachial, avant-bras"],
+ma:["Curl marteau haltères",2,8,12,1,"Paumes face à face.","Biceps, brachial, avant-bras"],
+pr:["Presse à cuisses",3,6,10,10,"Garde le bas du dos collé au dossier.","Quadriceps, fessiers, adducteurs"],
+hs:["Hack squat",3,6,10,5,"Descends en contrôlant, pieds à plat.","Quadriceps, fessiers, adducteurs"],
+sq:["Squat Smith",3,6,10,2.5,"Descends tant que ton dos reste neutre.","Quadriceps, fessiers, adducteurs"],
+rd:["Soulevé de terre roumain haltères",3,6,10,2,"Hanches en arrière, dos plat.","Ischios, fessiers, bas du dos"],
+rs:["Soulevé de terre roumain Smith",3,6,10,2.5,"Barre près des jambes, dos plat.","Ischios, fessiers, bas du dos"],
+le:["Leg extension",2,8,12,5,"Marque une pause en haut.","Quadriceps seuls (avant des cuisses)"],
+fe:["Fentes haltères",2,8,12,2,"Compte les répétitions par jambe.","Quadriceps, fessiers, adducteurs"],
+lc:["Leg curl assis",3,8,12,5,"Contrôle le retour.","Ischios (arrière des cuisses)"],
+ll:["Leg curl allongé",3,8,12,5,"Garde le bassin contre le banc.","Ischios (arrière des cuisses)"],
+ad:["Machine adducteurs",3,8,12,5,"Ouvre progressivement, sans à-coup.","Adducteurs (intérieur des cuisses)"],
+ap:["Adducteurs à la poulie basse",3,10,15,1,"Une jambe à la fois, tiens-toi au support.","Adducteurs (intérieur des cuisses)"],
+mo:["Mollets debout",3,8,12,5,"Pause en bas, amplitude complète.","Mollets"],
+mp:["Mollets à la presse",3,8,12,10,"Jambes presque tendues, garde les sécurités.","Mollets"],
+dp:["Dips (assistés si besoin)",3,6,10,2.5,"Penche-toi un peu, descends sans douleur.","Bas des pectoraux, triceps, avant des épaules"]
+};
+var ALT9={dc:["dch"],is:["di"],pd:["ec"],ep:["eh"],la:["lp"],tr:["tc"],to:["th"],tv:["tp"],tp:["tv"],ro:["rh"],ra:["ri"],fa:["fp"],ez:["bi","ci"],mc:["ma"],pr:["hs","sq"],sq:["hs","pr"],rd:["rs"],le:["fe"],lc:["ll"],ad:["ap"],mo:["mp"],dp:["dch"]};
+var T9={
+"Push":["dc","is","pd","ep","la","tr","to"],
+"Pull":["tv","ro","ra","fa","ez","mc"],
+"Legs":["pr","rd","le","lc","ad","mo"],
+"Upper A":["dc","tp","ep","ro","ez","to"],
+"Upper B":["is","ra","tv","la","fa","dp"],
+"Lower A":["pr","lc","le","ad","mo"],
+"Lower B":["sq","rd","lc","ad","mo"],
+"Full body A":["pr","dc","tp","lc","la"],
+"Full body B":["rd","dp","ro","le","ad"]
+};
+SPLIT[4]=["Upper A","Lower A","Upper B","Lower B"];
+SPLIT[5]=["Push","Pull","Legs","Upper A","Lower A"];
+
+/* Mise a jour des donnees, une seule fois */
+function upg9(){
+  if(S.v9)return;
+  var c={};
+  Object.keys(E9).forEach(function(i){S.exos[i]=E9[i].slice(0,6);});
+  Object.keys(T9).forEach(function(t){S.tpls[t]=T9[t].slice();});
+  delete S.tpls.Haut;delete S.tpls.Bas;
+  Object.keys(S.plan).sort().forEach(function(k){
+    var n=S.plan[k]=="Haut"?"Upper":S.plan[k]=="Bas"?"Lower":"",z=monday(k)+n;
+    if(n){c[z]=(c[z]||0)+1;S.plan[k]=n+(c[z]>1?" B":" A");}
+  });
+  if(!S.supp9)S.supp9=now();
+  S.v9=1;save();
+}
+var render8=render;
+render=function(){upg9();render8();};
+
+/* Complements */
+supps=function(k){
+  var a=[["vitc","☀️ Matin : ½ vitamine C"]];
+  if(kd(k).getDate()%2==0)a.push(["zinc","☀️ Matin : 1 zinc"]);
+  if(k>=(S.supp9||"")){
+    a.push(["crea","🏋️ Après-midi : créatine"]);
+    a.push(["ashwa","🌙 Soir : 1 ashwagandha"]);
+    a.push(["magn","🌙 Soir : 2 magnésium"]);
+  }
+  return a;
+};
+
+/* Muscu : exercices a cocher */
+var open9={},gym8=V.gym;
+function rempli9(d,id){return ((d.sets||{})[id]||[]).some(function(x){return x&&(x[0]>0||x[1]>0);});}
+function on9(d,id){return !!(d.ck||{})[id]||rempli9(d,id);}
+function n9(id){
+  var t=S.plan[cur]||"",l=S.tpls[t]||[],n=S.exos[id][1],i=-1;
+  l.forEach(function(m,j){if(i<0&&(m==id||(ALT9[m]||[]).indexOf(id)>=0))i=j;});
+  if(i>=0&&/^(Upper|Lower|Full)/.test(t))n=Math.min(n,i<2?3:2);
+  return S.deload[monday(cur)]?Math.max(1,Math.ceil(n/2)):n;
+}
+nextGoal=function(id,k){
+  var l=lastSets(id,k),e=S.exos[id],kg;
+  if(!l)return "Première fois : garde 2 ou 3 répétitions de marge.";
+  kg=Math.max.apply(null,l.s.map(function(x){return x[0];}));
+  if(S.deload[monday(k)])return "Décharge : environ "+fr(kg*0.8)+" kg.";
+  if(l.s.length>=Math.min(2,e[1])&&l.s.every(function(x){return x[0]>=kg&&x[1]>=e[3];}))return "Objectif : passe à "+fr(kg+e[4])+" kg.";
+  return "Objectif : garde "+fr(kg)+" kg et gagne une répétition.";
+};
+function row9(d,id){
+  var e=S.exos[id],y=on9(d,id),n=n9(id),s=(d.sets||{})[id]||[],l,i,x,h;
+  h='<div class="li"><button data-a="ck9" data-v="'+esc(id)+'" aria-pressed="'+y+'" style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;background:none;color:var(--tx);padding:6px 0"><span style="flex:none;width:22px;height:22px;line-height:18px;text-align:center;border:2px solid var(--ac);border-radius:6px;color:var(--card);background:'+(y?"var(--ac)":"none")+'">'+(y?"✓":"")+'</span><span>'+esc(e[0])+'</span></button>'+btn("info9",id,open9[id]?"⌄":"›","x")+'</div>';
+  if(open9[id])h+='<div class="note">'+(E9[id]?'<b>'+esc(E9[id][6])+'</b><br>':'')+n+' séries de '+e[2]+' à '+e[3]+' répétitions<br>Repos : '+(e[2]<=6?"2 à 3 min":"1 min 30 à 2 min")+'<br><span class="m">'+esc(e[5])+'</span><br>'+btn("exo",id,"Fiche et réglages","x")+'</div>';
+  if(y){
+    l=lastSets(id,cur);
+    h+='<p class="m">'+(l?'Dernière fois : '+l.s.map(function(z){return fr(z[0])+" kg × "+z[1];}).join(", ")+'<br>':'')+nextGoal(id,cur)+(id=="tp"||id=="dp"?'<br>Charge à noter : ton poids + le lest, ou ton poids − l\'aide de la machine.':'')+'</p>';
+    for(i=0;i<Math.max(n,s.length);i++){
+      x=s[i]||[0,0];
+      h+='<div class="set"><span class="m">'+(i+1)+'</span>'+inp("set",id+":"+i+":0",x[0]||(x[1]?0:""),"kg")+inp("set",id+":"+i+":1",x[1]||"",e[2]+"-"+e[3]+" reps")+'</div>';
+    }
+    h+='<div style="margin:10px 0">'+btn("moreSet",id,"+ Série")+'</div>';
+  }
+  return h;
+}
+V.gym=function(){
+  var T='<section class="card">',p=gym8().split(T).slice(1),d=peek(cur),vu={},h=T+p[0],r;
+  (S.tpls[S.plan[cur]]||[]).forEach(function(m){
+    var ids=[m].concat(ALT9[m]||[]).filter(function(i){return S.exos[i]&&!vu[i];});
+    if(!ids.length)return;
+    ids.forEach(function(i){vu[i]=1;});
+    h+=card("",(ids.length>1?'<p class="m">Au choix</p>':'')+ids.map(function(i){return row9(d,i);}).join(""));
+  });
+  r=Object.keys(S.exos).filter(function(i){return !vu[i]&&on9(d,i);});
+  if(r.length)h+=card("Autres exercices faits",r.map(function(i){return row9(d,i);}).join(""));
+  return h+T+p.slice(-2).join(T);
+};
+A.info9=function(id){open9[id]=!open9[id];render();};
+A.ck9=function(id){
+  var d=day();
+  if(on9(d,id)){
+    if(rempli9(d,id)&&!confirm("Décocher et effacer les séries notées ?"))return;
+    delete d.sets[id];if(d.ck)delete d.ck[id];
+  }else{d.ck=d.ck||{};d.ck[id]=1;}
+  done();
+};
+A.moreSet=function(id){
+  var d=day(),s=d.sets[id]=d.sets[id]||[],n=Math.max(n9(id),s.length)+1;
+  while(s.length<n)s.push([0,0]);
+  done();
+};
+
 
 start();</script>
 </body>
